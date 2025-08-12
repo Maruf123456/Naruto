@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Simple Romantic Proposal</title>
+<style>
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #fefefe;
+    color: #333;
+    margin: 0; padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+  }
+  .container {
+    width: 90%;
+    max-width: 600px;
+    text-align: center;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+    background: #fff;
+    position: relative;
+  }
+  .message {
+    font-size: 1.8rem;
+    opacity: 0;
+    transition: opacity 0.6s ease;
+    min-height: 100px;
+  }
+  .message.show {
+    opacity: 1;
+  }
+  .emoji {
+    font-size: 60px;
+    margin-bottom: 20px;
+  }
+  button {
+    margin-top: 30px;
+    background: #ff4081;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 25px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(255,64,129,0.3);
+    transition: background 0.3s ease;
+  }
+  button:hover {
+    background: #e03573;
+  }
+  .progress {
+    margin-top: 15px;
+    font-size: 0.9rem;
+    color: #666;
+  }
+</style>
+</head>
+<body>
+  <div class="container" role="main" aria-live="polite" aria-atomic="true">
+    <div class="emoji" id="emoji">❤️</div>
+    <div class="message show" id="message">I love you</div>
+    <button id="nextBtn">Next</button>
+    <div class="progress" id="progress">1 / 10</div>
+  </div>
+
+<script>
+  const messages = [
+    { emoji: "❤️", text: "I love you" },
+    { emoji: "💌", text: "I miss you" },
+    { emoji: "🌹", text: "You are my everything" },
+    { emoji: "🌙", text: "I dream of you every night" },
+    { emoji: "✨", text: "You light up my life" },
+    { emoji: "🎶", text: "Our love is a beautiful song" },
+    { emoji: "🌎", text: "You mean the world to me" },
+    { emoji: "🤝", text: "Together, forever" },
+    { emoji: "💍", text: "Will you marry me?" },
+    { emoji: "🎉", text: "Say yes and make me the happiest" }
+  ];
+
+  let currentIndex = 0;
+  const emojiEl = document.getElementById("emoji");
+  const messageEl = document.getElementById("message");
+  const progressEl = document.getElementById("progress");
+  const nextBtn = document.getElementById("nextBtn");
+
+  function showMessage(index) {
+    // fade out current
+    messageEl.classList.remove("show");
+    emojiEl.classList.remove("show");
+    setTimeout(() => {
+      emojiEl.textContent = messages[index].emoji;
+      messageEl.textContent = messages[index].text;
+      progressEl.textContent = `${index + 1} / ${messages.length}`;
+      // fade in new
+      messageEl.classList.add("show");
+      emojiEl.classList.add("show");
+
+      // change button text on last page
+      if (index === messages.length - 1) {
+        nextBtn.textContent = "Restart";
+      } else {
+        nextBtn.textContent = "Next";
+      }
+    }, 400);
+  }
+
+  nextBtn.addEventListener("click", () => {
+    currentIndex++;
+    if (currentIndex >= messages.length) {
+      currentIndex = 0;
+    }
+    showMessage(currentIndex);
+  });
+
+  // Initialize first message visible
+  emojiEl.classList.add("show");
+</script>
+</body>
+</html>
